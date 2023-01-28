@@ -1,0 +1,18 @@
+<components:KiwiContentDialog xmlns="https://github.com/avaloniaui"
+                              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                              xmlns:components="clr-namespace:Kiwi.Components"
+                              xmlns:dialogs="clr-namespace:Kiwi.ViewModels.Dialogs"
+                              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+                              Title="Error"
+                              Icon="&#xe783;"
+                              PrimaryButtonText="OK"
+                              PrimaryButtonCommand="{Binding CloseCommand}"
+                              PrimaryButtonCommandParameter="{Binding RelativeSource={RelativeSource Self}}"
+                              x:Class="Kiwi.Views.Dialogs.ErrorDialog">
+    <Design.DataContext>
+        <dialogs:ErrorViewModel />
+    </Design.DataContext>
+    <TextBlock Text="{Binding Error}" />
+</components:KiwiContentDialog>

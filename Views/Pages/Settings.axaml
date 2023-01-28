@@ -1,0 +1,70 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:components="clr-namespace:Kiwi.Components"
+             xmlns:pages="clr-namespace:Kiwi.ViewModels.Pages"
+             xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="650"
+             x:Class="Kiwi.Views.Pages.PageSettings" Margin="8">
+    <Design.DataContext>
+        <pages:SettingsViewModel />
+    </Design.DataContext>
+    <Panel>
+        <StackPanel Spacing="8">
+            <components:Card Header="Kiwi Launcher" Description="Build date: 18/10/2022">
+                <components:Card.ActionButton>
+                    <Button>
+                        About
+                    </Button>
+                </components:Card.ActionButton>
+                <components:Card.Icon>
+                    <Image Width="36" Height="36" Source="avares://Kiwi/Assets/kiwi.png" />
+                </components:Card.Icon>
+            </components:Card>
+            <components:Card Header="Logged in as OishiSnackTomCay" Icon="&#xe77b;" Description="3 accounts in total">
+                <components:Card.ActionButton>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Classes="accent">
+                            Logout
+                        </Button>
+                        <Button>
+                            Manage accounts
+                        </Button>
+                    </StackPanel>
+                </components:Card.ActionButton>
+            </components:Card>
+            <components:Card Classes="settings_item" Header="Minecraft directory" Icon="&#xe838;"
+                             Description="The path Kiwi will be using to download and launch Minecraft">
+                <DockPanel LastChildFill="True" HorizontalAlignment="Stretch">
+                    <Button Command="{Binding BrowsePath}" DockPanel.Dock="Right" Classes="accent"
+                            VerticalAlignment="Stretch" Margin="4,0,0,0">
+                        <controls:FontIcon Glyph="&#xe838;" />
+                    </Button>
+                    <TextBox DockPanel.Dock="Left" IsEnabled="False" Text="{Binding MinecraftDirectory}" />
+                </DockPanel>
+            </components:Card>
+            <components:Card Icon="&#xe9d9;" Header="Memory limit"
+                             Description="Maximum memory allocated to Minecraft process">
+                <components:Card.ActionButton>
+                    <Slider Width="200" ToolTip.Tip="{Binding MemoryLimit, StringFormat={}{0} MB}"
+                            IsSnapToTickEnabled="True" Minimum="512"
+                            Maximum="16384" TickFrequency="256" Value="{Binding MemoryLimit, Mode=TwoWay}" />
+                </components:Card.ActionButton>
+            </components:Card>
+            <components:Card Icon="&#xebd3;" Header="Max concurrent connection"
+                             Description="Maximum connection allowed to run concurrently when downloading Minecraft">
+                <components:Card.ActionButton>
+                    <NumericUpDown Increment="1" Maximum="1024" Minimum="1"
+                                   Value="{Binding ConcurrentConnectionLimit, Mode=TwoWay}" />
+                </components:Card.ActionButton>
+            </components:Card>
+        </StackPanel>
+        <Button HorizontalAlignment="Right" VerticalAlignment="Bottom" Classes="accent">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <controls:SymbolIcon Symbol="Save" />
+                <TextBlock Text="Save" />
+            </StackPanel>
+        </Button>
+    </Panel>
+</UserControl>

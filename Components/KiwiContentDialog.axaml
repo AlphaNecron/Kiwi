@@ -1,0 +1,186 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+        xmlns:components="clr-namespace:Kiwi.Components"
+        xmlns:dialogs="clr-namespace:Kiwi.Views.Dialogs">
+    <Design.PreviewWith>
+        <StackPanel>
+            <dialogs:LoginDialog />
+            <dialogs:ErrorDialog />
+        </StackPanel>
+    </Design.PreviewWith>
+    <Style Selector=":is(components|KiwiContentDialog)">
+        <Setter Property="Foreground" Value="{DynamicResource ContentDialogForeground}" />
+        <Setter Property="Background" Value="{DynamicResource ContentDialogBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ContentDialogBorderBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource ContentDialogBorderWidth}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="Container">
+                    <Panel Name="LayoutRoot">
+                        <Border Name="BackgroundElement"
+                                Background="{TemplateBinding Background}"
+                                BorderThickness="{StaticResource ContentDialogBorderWidth}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                MinWidth="{DynamicResource ContentDialogMinWidth}"
+                                MaxWidth="{DynamicResource ContentDialogMaxWidth}"
+                                MinHeight="{DynamicResource ContentDialogMinHeight}"
+                                MaxHeight="{DynamicResource ContentDialogMaxHeight}"
+                                HorizontalAlignment="Center" BoxShadow="0 8 32 0 #66000000">
+                            <Border ClipToBounds="True"
+                                    CornerRadius="{TemplateBinding CornerRadius}">
+                                <Grid Name="DialogSpace" ClipToBounds="True"
+                                      RowDefinitions="*,Auto">
+                                    <ScrollViewer Name="ContentScrollViewer"
+                                                  HorizontalScrollBarVisibility="Disabled"
+                                                  VerticalScrollBarVisibility="Auto">
+                                        <Border Background="{DynamicResource ContentDialogTopOverlay}"
+                                                Padding="{DynamicResource ContentDialogInnerMargin}"
+                                                BorderThickness="{StaticResource ContentDialogSeparatorThickness}"
+                                                BorderBrush="{DynamicResource ContentDialogSeparatorBorderBrush}">
+                                            <Grid RowDefinitions="Auto,*">
+                                                <Grid.Styles>
+                                                    <Style Selector="TextBlock">
+                                                        <Setter Property="TextWrapping" Value="Wrap" />
+                                                    </Style>
+                                                </Grid.Styles>
+                                                <DockPanel
+                                                    LastChildFill="False"
+                                                    HorizontalAlignment="Stretch"
+                                                    Margin="0,0,0,16">
+                                                    <Button DockPanel.Dock="Right"
+                                                            Command="{TemplateBinding CloseButtonCommand}"
+                                                            IsVisible="{TemplateBinding CloseButtonCommand, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                                            Classes="AppBarButton" Width="32" Height="32">
+                                                        <ui:FontIcon Glyph="&#xe711;" />
+                                                    </Button>
+                                                    <StackPanel
+                                                        DockPanel.Dock="Left"
+                                                        Spacing="8"
+                                                        Orientation="Horizontal">
+                                                        <ui:FontIcon VerticalAlignment="Center" Margin="0, 4"
+                                                                     FontSize="16"
+                                                                     Glyph="{TemplateBinding Icon}" />
+                                                        <TextBlock Name="Title"
+                                                                   VerticalAlignment="Center"
+                                                                   Margin="{StaticResource ContentDialogTitleMargin}"
+                                                                   Text="{TemplateBinding Title}"
+                                                                   FontSize="16"
+                                                                   FontFamily="{StaticResource ContentControlThemeFontFamily}"
+                                                                   FontWeight="SemiBold"
+                                                                   Foreground="{TemplateBinding Foreground}" />
+                                                    </StackPanel>
+                                                </DockPanel>
+                                                <ContentPresenter Name="Content"
+                                                                  Content="{TemplateBinding Content}"
+                                                                  FontSize="{StaticResource ControlContentThemeFontSize}"
+                                                                  FontFamily="{StaticResource ContentControlThemeFontFamily}"
+                                                                  TextBlock.Foreground="{TemplateBinding Foreground}"
+                                                                  Grid.Row="1" />
+                                            </Grid>
+                                        </Border>
+                                    </ScrollViewer>
+                                    <Border Padding="{StaticResource ContentDialogPadding}"
+                                            Grid.Row="1"
+                                            HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Bottom"
+                                            Background="{TemplateBinding Background}">
+                                        <Grid Name="CommandSpace" ColumnDefinitions="*,*">
+                                            <Button Name="SecondaryButton"
+                                                       Grid.Column="0"
+                                                       IsVisible="{TemplateBinding SecondaryButtonText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                                       Margin="0,0,8,0"
+                                                       Content="{TemplateBinding SecondaryButtonText}"
+                                                       Command="{TemplateBinding SecondaryButtonCommand}"
+                                                       CommandParameter="{TemplateBinding SecondaryButtonCommandParameter}"
+                                                       HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                                                       HorizontalContentAlignment="Center"
+                                                       VerticalContentAlignment="Center" />
+                                            <Button Name="PrimaryButton"
+                                                       IsDefault="True"
+                                                       Grid.Column="1"
+                                                       Classes="accent"
+                                                       IsVisible="{TemplateBinding PrimaryButtonText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                                       Content="{TemplateBinding PrimaryButtonText}"
+                                                       Command="{TemplateBinding PrimaryButtonCommand}"
+                                                       CommandParameter="{TemplateBinding PrimaryButtonCommandParameter}"
+                                                       HorizontalAlignment="Stretch"
+                                                       VerticalAlignment="Stretch"
+                                                       HorizontalContentAlignment="Center"
+                                                       VerticalContentAlignment="Center" />
+
+                                        </Grid>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </Border>
+                    </Panel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector=":is(components|KiwiContentDialog) /template/ Panel#LayoutRoot">
+        <Setter Property="Background" Value="{DynamicResource ContentDialogSmokeFill}" />
+    </Style>
+    <Style Selector=":is(components|KiwiContentDialog) /template/ Border#BackgroundElement">
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector=":is(components|KiwiContentDialog):not(:open) /template/ Panel#LayoutRoot">
+        <Style.Animations>
+            <Animation Duration="00:00:00.167" FillMode="Forward">
+                <KeyFrame Cue="0%">
+                    <Setter Property="Opacity" Value="1.0" />
+                </KeyFrame>
+                <KeyFrame Cue="100%">
+                    <Setter Property="Opacity" Value="0.0" />
+                    <Setter Property="IsVisible" Value="False" />
+                </KeyFrame>
+            </Animation>
+        </Style.Animations>
+    </Style>
+    <Style Selector=":is(components|KiwiContentDialog):not(:open) /template/ Border#Container">
+        <Style.Animations>
+            <Animation Duration="00:00:00.167" FillMode="Forward">
+                <KeyFrame Cue="0%">
+                    <Setter Property="ScaleTransform.ScaleX" Value="1.0" />
+                    <Setter Property="ScaleTransform.ScaleY" Value="1.0" />
+                </KeyFrame>
+                <KeyFrame Cue="100%" KeySpline="0,0 0,1">
+                    <Setter Property="ScaleTransform.ScaleX" Value="1.05" />
+                    <Setter Property="ScaleTransform.ScaleY" Value="1.05" />
+                </KeyFrame>
+            </Animation>
+        </Style.Animations>
+    </Style>
+    <Style Selector=":is(components|KiwiContentDialog):open /template/ Panel#LayoutRoot">
+        <Setter Property="IsVisible" Value="True" />
+        <Style.Animations>
+            <Animation Duration="00:00:00.250" FillMode="Forward">
+                <KeyFrame Cue="0%">
+                    <Setter Property="IsVisible" Value="True" />
+                    <Setter Property="Opacity" Value="0.0" />
+                </KeyFrame>
+                <KeyFrame Cue="100%">
+                    <Setter Property="IsVisible" Value="True" />
+                    <Setter Property="Opacity" Value="1.0" />
+                </KeyFrame>
+            </Animation>
+        </Style.Animations>
+    </Style>
+    <Style Selector=":is(components|KiwiContentDialog):open /template/ Border#Container">
+        <Style.Animations>
+            <Animation Duration="00:00:00.250" FillMode="Forward">
+                <KeyFrame Cue="0%">
+                    <Setter Property="ScaleTransform.ScaleX" Value="1.05" />
+                    <Setter Property="ScaleTransform.ScaleY" Value="1.05" />
+                </KeyFrame>
+                <KeyFrame Cue="100%" KeySpline="0,0 0,1">
+                    <Setter Property="ScaleTransform.ScaleX" Value="1.00" />
+                    <Setter Property="ScaleTransform.ScaleY" Value="1.00" />
+                </KeyFrame>
+            </Animation>
+        </Style.Animations>
+    </Style>
+</Styles>

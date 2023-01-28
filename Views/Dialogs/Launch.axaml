@@ -1,0 +1,36 @@
+<components:KiwiContentDialog xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:components="clr-namespace:Kiwi.Components"
+             xmlns:dialogs="clr-namespace:Kiwi.ViewModels.Dialogs"
+             mc:Ignorable="d"
+             Icon="&#xe9f5;"
+             Title="{Binding Version, StringFormat=Preparing to launch {0}}"
+             x:Class="Kiwi.Views.Dialogs.LaunchDialog" PrimaryButtonText="Cancel" PrimaryButtonCommand="{Binding CancelCommand}">
+    <Design.DataContext>
+        <dialogs:LaunchViewModel/>
+    </Design.DataContext>
+    <StackPanel Spacing="16" Width="400">
+        <DockPanel LastChildFill="False">
+        <TextBlock Text="{Binding DownloadProgress.File.Name, StringFormat=Downloading {0}, FallbackValue=None}" DockPanel.Dock="Left"/>
+        <TextBlock DockPanel.Dock="Right">
+            <TextBlock.Text>
+                <MultiBinding>
+                </MultiBinding>
+            </TextBlock.Text>
+        </TextBlock>
+        </DockPanel>
+        <ProgressBar Value="{Binding DownloadProgress.CurrentFilePercent, FallbackValue=0}"/>
+        <ProgressBar Value="{Binding DownloadProgress.PercentDownloaded, FallbackValue=0}"/>
+        <TextBlock HorizontalAlignment="Right">
+            <TextBlock.Text>
+                <MultiBinding StringFormat="{}{0} - {1} / {2}">
+                    <Binding Path="DownloadProgress.File.Type" FallbackValue="Unknown"/>
+                    <Binding Path="DownloadProgress.FilesDownloaded" FallbackValue="0"/>
+                    <Binding Path="DownloadProgress.TotalFiles" FallbackValue="0"/>
+                </MultiBinding>
+            </TextBlock.Text>
+        </TextBlock>
+    </StackPanel>
+</components:KiwiContentDialog>

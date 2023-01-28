@@ -1,0 +1,26 @@
+<components:KiwiContentDialog xmlns="https://github.com/avaloniaui"
+                              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                              xmlns:viewModels="clr-namespace:Kiwi.ViewModels"
+                              xmlns:components="clr-namespace:Kiwi.Components"
+                              mc:Ignorable="d"
+                              Title="Login with Mojang"
+                              Icon="&#xe77b;"
+                              PrimaryButtonText="Login"
+                              PrimaryButtonCommand="{Binding AuthenticateCommand}"
+                              SecondaryButtonText="Login with Microsoft"
+                              SecondaryButtonCommand="{Binding AuthenticateMicrosoftCommand}"
+                              x:Class="Kiwi.Views.Dialogs.LoginDialog">
+    <Design.DataContext>
+        <viewModels:LoginViewModel />
+    </Design.DataContext>
+    <StackPanel Spacing="8" Width="350">
+        <TextBox UseFloatingWatermark="True" Watermark="Username" Text="{Binding Username}" />
+        <TextBox UseFloatingWatermark="True" Watermark="Password" PasswordChar="&#x2022;" Text="{Binding Password}"
+                 IsEnabled="{Binding !IsOffline}" />
+        <CheckBox IsChecked="{Binding IsOffline}">
+            Offline mode
+        </CheckBox>
+    </StackPanel>
+</components:KiwiContentDialog>

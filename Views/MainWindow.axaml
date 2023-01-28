@@ -1,0 +1,42 @@
+<Window xmlns="https://github.com/avaloniaui"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:vm="using:Kiwi.ViewModels"
+                     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                     xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+                     MinWidth="800" MinHeight="450"
+                     xmlns:pages="clr-namespace:Kiwi.Views.Pages"
+                     xmlns:views="clr-namespace:Kiwi.Views"
+                     xmlns:windowing="clr-namespace:FluentAvalonia.UI.Windowing;assembly=FluentAvalonia.UI.Windowing"
+                     mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+                     Icon="avares://Kiwi/Assets/kiwi.png"
+                     x:Class="Kiwi.Views.MainWindow"
+                     Title="Kiwi">
+    <NativeMenu.Menu>
+        <NativeMenu />
+    </NativeMenu.Menu>
+    <Design.DataContext>
+        <vm:MainWindowViewModel />
+    </Design.DataContext>
+    <controls:NavigationView ItemInvoked="OnNavItemInvoked" PaneDisplayMode="LeftCompact">
+        <controls:NavigationView.MenuItems>
+            <controls:NavigationViewItem IconSource="&#xe7fc;" Tag="{x:Type pages:PagePlay}" IsSelected="True">
+                Play
+            </controls:NavigationViewItem>
+            <controls:NavigationViewItem IconSource="&#xe9f5;" Tag="{x:Type pages:PageInstallations}">
+                Installations
+            </controls:NavigationViewItem>
+            <controls:NavigationViewItem IconSource="&#xe74c;" Tag="{x:Type pages:PageMods}">
+                Mods
+            </controls:NavigationViewItem>
+            <controls:NavigationViewItem IconSource="&#xe7bc;" Tag="{x:Type pages:PageNews}">
+                News
+            </controls:NavigationViewItem>
+        </controls:NavigationView.MenuItems>
+        <controls:NavigationView.FooterMenuItems>
+            <controls:NavigationViewItem IconSource="Contact" Tag="{x:Type pages:PageProfile}"
+                                         Content="{Binding Username}" />
+        </controls:NavigationView.FooterMenuItems>
+        <controls:Frame x:Name="RootFrame" IsNavigationStackEnabled="False" SourcePageType="{x:Type pages:PagePlay}" />
+    </controls:NavigationView>
+</Window>

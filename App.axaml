@@ -1,0 +1,40 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Name="Kiwi Launcher"
+             xmlns:styling="clr-namespace:FluentAvalonia.Styling;assembly=FluentAvalonia"
+             xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+             xmlns:primitives="clr-namespace:FluentAvalonia.UI.Controls.Primitives;assembly=FluentAvalonia"
+             xmlns:converters="clr-namespace:Avalonia.Controls.Converters;assembly=Avalonia.Controls"
+             xmlns:windowing="clr-namespace:FluentAvalonia.UI.Windowing;assembly=FluentAvalonia"
+             x:Class="Kiwi.App">
+    <Application.Resources>
+        <ImageBrush x:Key="MinecraftBackground" Source="/Assets/bg.jpg" Stretch="UniformToFill" />
+        
+        <!-- Avalonia stuff -->
+        <FontFamily x:Key="ContentControlThemeFontFamily">
+            /Assets/Fonts/SUV/#Segoe UI Variable
+        </FontFamily>
+        <Thickness x:Key="ContentDialogTitleMargin">
+            0
+        </Thickness>
+        <Thickness x:Key="ButtonPadding">11,5,11,6</Thickness>
+        <CornerRadius x:Key="ControlCornerRadius">4</CornerRadius>
+        <Thickness x:Key="ContentDialogInnerMargin">
+            24,16,24,12
+        </Thickness>
+        <converters:CornerRadiusFilterConverter x:Key="BottomCornerRadiusFilterConverter" Filter="BottomLeft, BottomRight"/>
+        <converters:CornerRadiusFilterConverter x:Key="TopCornerRadiusFilterConverter" Filter="TopLeft, TopRight"/>
+    </Application.Resources>
+    <Application.Styles>
+        <StyleInclude Source="avares://FluentAvalonia.UI.Windowing/Styles/FAWindowingStyles.axaml" />
+        <StyleInclude Source="/Components/Card.axaml" />
+        <StyleInclude Source="/Components/KiwiContentDialog.axaml" />
+        <Style Selector="windowing|AppWindow">
+            <Setter Property="FontFamily" Value="{StaticResource ContentControlThemeFontFamily}" />
+        </Style>
+        <Style Selector="controls|FontIcon:not(windowing|MinMaxCloseControl)">
+            <Setter Property="FontFamily" Value="/Assets/Fonts/#Segoe Fluent Icons" />
+        </Style>
+        <styling:FluentAvaloniaTheme CustomAccentColor="#527a2d" UseSystemFontOnWindows="True" />
+    </Application.Styles>
+</Application>

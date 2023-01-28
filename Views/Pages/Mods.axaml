@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:pages="clr-namespace:Kiwi.ViewModels.Pages"
+             xmlns:models="clr-namespace:Kiwi.Models"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Kiwi.Views.Pages.PageMods">
+    <Design.DataContext>
+        <pages:ModsViewModel />
+    </Design.DataContext>
+    <StackPanel>
+        <Button Margin="8" HorizontalAlignment="Stretch" Classes="accent" Command="{Binding RefreshMods}">
+            Refresh
+        </Button>
+        <ScrollViewer>
+        <ItemsRepeater Margin="8" ItemsSource="{Binding Mods}">
+            <ItemsRepeater.Layout>
+                <StackLayout Spacing="8" />
+            </ItemsRepeater.Layout>
+            <ItemsRepeater.ItemTemplate>
+                <DataTemplate DataType="models:ModInfo">
+                    <Expander>
+                        <Expander.Header>
+                            <StackPanel Orientation="Horizontal" Spacing="16">
+                                <Image Width="32" Height="32"
+                                           Source="{Binding Logo, FallbackValue=/Assets/block.png}" />
+                                <StackPanel Margin="0, 8">
+                                    <TextBlock Text="{Binding Name}" />
+                                    <TextBlock FontSize="11" Text="{Binding ModId}"
+                                               Foreground="#808080" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Expander.Header>
+                        <TextBlock Text="{Binding Description}" TextWrapping="WrapWithOverflow" />
+                    </Expander>
+                </DataTemplate>
+            </ItemsRepeater.ItemTemplate>
+        </ItemsRepeater>
+        </ScrollViewer>
+    </StackPanel>
+</UserControl>

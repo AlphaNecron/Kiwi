@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:pages="clr-namespace:Kiwi.ViewModels.Pages"
+             xmlns:components="clr-namespace:Kiwi.Components"
+             xmlns:system="clr-namespace:System;assembly=System.Runtime"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Kiwi.Views.Pages.PageNews">
+    <Design.DataContext>
+        <pages:NewsViewModel/>
+    </Design.DataContext>
+    <ScrollViewer>
+        <ItemsRepeater ItemsSource="{Binding Versions}" Margin="8">
+            <ItemsRepeater.Layout>
+                <StackLayout Spacing="8"/>
+            </ItemsRepeater.Layout>
+            <ItemsRepeater.ItemTemplate>
+                <DataTemplate DataType="system:String">
+                    <components:Card Header="{Binding ., StringFormat={}{0} release}" Navigates="True" Description="{Binding ., StringFormat=Information about {0} release}">
+                        <components:Card.Icon>
+                            <Image Source="avares://Kiwi/Assets/block.png"/>
+                        </components:Card.Icon>
+                    </components:Card>
+                </DataTemplate>
+            </ItemsRepeater.ItemTemplate>
+        </ItemsRepeater>
+    </ScrollViewer>
+</UserControl>

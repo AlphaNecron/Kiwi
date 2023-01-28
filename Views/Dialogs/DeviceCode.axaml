@@ -1,0 +1,23 @@
+<components:KiwiContentDialog xmlns="https://github.com/avaloniaui"
+                              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                              xmlns:dialogs="clr-namespace:Kiwi.ViewModels.Dialogs"
+                              xmlns:components="clr-namespace:Kiwi.Components"
+                              mc:Ignorable="d"
+                              Icon="&#xe975;"
+                              Title="Enter this code to login"
+                              PrimaryButtonText="Copy and open in browser"
+                              PrimaryButtonCommand="{Binding OpenInBrowser}"
+                              x:Class="Kiwi.Views.Dialogs.DeviceCodeDialog">
+    <Design.DataContext>
+        <dialogs:DeviceCodeViewModel />
+    </Design.DataContext>
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="64, 0, 64, 16">
+        <TextBlock FontWeight="SemiBold" FontSize="36" Text="{Binding Code.UserCode, FallbackValue=12345678}"
+                   HorizontalAlignment="Center" Margin="16" />
+        <TextBlock Text="{Binding TimeRemaining, StringFormat=This code expires in {0}}" Margin="8"
+                   HorizontalAlignment="Center" />
+        <ProgressBar Value="{Binding TimeRemainingPercent}" HorizontalAlignment="Stretch" />
+    </StackPanel>
+</components:KiwiContentDialog>

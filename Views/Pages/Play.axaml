@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:pages="clr-namespace:Kiwi.ViewModels.Pages"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             Background="{StaticResource MinecraftBackground}"
+             x:Class="Kiwi.Views.Pages.PagePlay">
+    <Design.DataContext>
+        <pages:PlayViewModel/>
+    </Design.DataContext>
+    <Panel HorizontalAlignment="Stretch" VerticalAlignment="Bottom" Background="{DynamicResource ApplicationPageBackgroundThemeBrush}">
+            <ComboBox SelectedItem="{Binding SelectedVersion}" Height="44" AutoScrollToSelectedItem="True" Margin="8" Items="{Binding Versions}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="0,0,8,0">
+                            <TextBlock FontWeight="Bold" Text="{Binding Name}"/>
+                            <TextBlock FontSize="12" Foreground="Gray" Text="{Binding MType}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <Button Height="44" Command="{Binding LaunchCommand}" Width="160" FontSize="16" Classes="accent" HorizontalAlignment="Center">
+                Play
+            </Button>
+        </Panel>
+</UserControl>
